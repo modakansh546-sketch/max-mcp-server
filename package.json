@@ -1,0 +1,9 @@
+{
+  "name": "max-mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "agents": "^0.0.100",
+    "zod": "^3.25.0"
+  }
+}
