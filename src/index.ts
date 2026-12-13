@@ -16,27 +16,21 @@ function createServer() {
       inputSchema: z.object({})
     },
     async () => ({
-      content: [
-        { type: "text", text: "MAX MCP Gateway is online!" }
-      ]
+      content: [{ type: "text", text: "MAX MCP Gateway is online!" }]
     })
   );
 
   server.registerTool(
     "max_idea",
     {
-      description: "Prepare a request for 10 factual video ideas",
-      inputSchema: z.object({
-        topic: z.string()
-      })
+      description: "Prepare 10 factual video ideas",
+      inputSchema: z.object({ topic: z.string() })
     },
     async ({ topic }) => ({
-      content: [
-        {
-          type: "text",
-          text: `Prepare 10 researched factual video ideas about ${topic}. This is a workflow placeholder; live research is not connected yet.`
-        }
-      ]
+      content: [{
+        type: "text",
+        text: `Prepare 10 researched factual video ideas about ${topic}. Research is not connected yet.`
+      }]
     })
   );
 
@@ -46,7 +40,7 @@ function createServer() {
 const handler = createMcpHandler(createServer);
 
 export default {
-  fetch(request: Request, env: Env, ctx: ExecutionContext) {
+  fetch(request, env, ctx) {
     return handler(request, env, ctx);
   }
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler;
